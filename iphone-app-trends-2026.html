@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhoneアプリ トレンド&マネタイズ調査 2026</title>
+</head>
+<body>
+<style>
+:root {
+  --bg: #f5f7f9;
+  --surface: #ffffff;
+  --ink: #0f1b26;
+  --sub: #47586a;
+  --muted: #6e7f90;
+  --line: #dfe6ec;
+  --accent: #2a78d6;
+  --link: #1c5cab;
+  --money: #8a6110;
+  --money-bg: #faf3e2;
+  --chip-bg: #eef3f9;
+  --bar: #2a78d6;
+  --bar-em: #104281;
+  --good: #006300;
+  --bad: #b03636;
+  --code-bg: #eef2f6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1116;
+    --surface: #161b22;
+    --ink: #eef3f8;
+    --sub: #a8b6c4;
+    --muted: #7c8a99;
+    --line: #29323d;
+    --accent: #3987e5;
+    --link: #6da7ec;
+    --money: #e0b566;
+    --money-bg: #2a2415;
+    --chip-bg: #1d2530;
+    --bar: #3987e5;
+    --bar-em: #86b6ef;
+    --good: #0ca30c;
+    --bad: #e66767;
+    --code-bg: #1d242e;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1116;
+  --surface: #161b22;
+  --ink: #eef3f8;
+  --sub: #a8b6c4;
+  --muted: #7c8a99;
+  --line: #29323d;
+  --accent: #3987e5;
+  --link: #6da7ec;
+  --money: #e0b566;
+  --money-bg: #2a2415;
+  --chip-bg: #1d2530;
+  --bar: #3987e5;
+  --bar-em: #86b6ef;
+  --good: #0ca30c;
+  --bad: #e66767;
+  --code-bg: #1d242e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.85;
+}
+.wrap { max-width: 920px; margin: 0 auto; padding: 48px 20px 80px; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+header.masthead { border-bottom: 2px solid var(--ink); padding-bottom: 28px; margin-bottom: 32px; }
+.eyebrow {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin: 0 0 10px;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 40px); font-weight: 800; line-height: 1.35;
+  margin: 0 0 14px; letter-spacing: .01em; text-wrap: balance;
+}
+.lede { color: var(--sub); margin: 0; max-width: 44em; }
+.meta { color: var(--muted); font-size: 13px; margin-top: 14px; }
+h2 {
+  font-size: 23px; font-weight: 800; letter-spacing: .01em;
+  margin: 64px 0 6px; padding-top: 20px; border-top: 1px solid var(--line);
+  text-wrap: balance;
+}
+h2 .no {
+  font-family: system-ui, sans-serif; color: var(--accent);
+  font-size: 13px; letter-spacing: .16em; display: block; margin-bottom: 6px;
+}
+h3 { font-size: 17px; font-weight: 700; margin: 32px 0 8px; text-wrap: balance; }
+p { margin: 10px 0; }
+ul, ol { padding-left: 1.4em; margin: 10px 0; }
+li { margin: 4px 0; }
+strong { font-weight: 700; }
+.money { color: var(--money); font-weight: 700; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0 8px; }
+@media (max-width: 720px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+.tile {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 16px 16px 14px;
+}
+.tile .v {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 26px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em;
+}
+.tile .l { font-size: 12.5px; color: var(--sub); margin-top: 6px; line-height: 1.5; }
+.tile .s { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+.toc a {
+  display: inline-block; background: var(--chip-bg); border: 1px solid var(--line);
+  border-radius: 999px; padding: 5px 14px; font-size: 13px; text-decoration: none; color: var(--ink);
+}
+.toc a:hover { border-color: var(--accent); }
+.callout {
+  background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  border-radius: 8px; padding: 14px 18px; margin: 18px 0;
+}
+.callout.money-c { border-left-color: var(--money); background: var(--money-bg); }
+.callout p { margin: 4px 0; }
+figure.chart {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 20px 22px 18px; margin: 22px 0;
+}
+figure.chart figcaption { font-weight: 700; font-size: 14.5px; margin-bottom: 2px; }
+figure.chart .sub { color: var(--muted); font-size: 12px; margin-bottom: 14px; }
+.bars { display: grid; gap: 9px; }
+.bar-row { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; align-items: center; }
+.bar-row .lab { font-size: 13px; color: var(--sub); text-align: right; line-height: 1.4; }
+.bar-track { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.bar {
+  height: 16px; background: var(--bar); border-radius: 0 4px 4px 0;
+  width: calc(var(--w) * 1%); min-width: 3px; flex: none;
+}
+.bar.em { background: var(--bar-em); }
+.bar-track .val {
+  font-family: system-ui, sans-serif; font-size: 13px; font-weight: 700;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.chart .note { color: var(--muted); font-size: 12px; margin-top: 12px; }
+.tbl-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+th {
+  font-size: 12px; color: var(--muted); font-weight: 700; letter-spacing: .04em;
+  white-space: nowrap; background: var(--surface);
+}
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pick {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 22px 24px; margin: 20px 0;
+}
+.pick .pick-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; margin-bottom: 4px; }
+.pick h3 { margin: 0; font-size: 18px; }
+.pick .rank {
+  font-family: system-ui, sans-serif; color: var(--accent); font-weight: 800;
+  font-size: 13px; letter-spacing: .1em;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+.chip {
+  font-size: 11.5px; background: var(--chip-bg); border: 1px solid var(--line);
+  border-radius: 999px; padding: 2px 10px; color: var(--sub); white-space: nowrap;
+}
+.chip.money-chip { background: var(--money-bg); color: var(--money); border-color: transparent; }
+.scores { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin: 14px 0 4px; }
+@media (max-width: 640px) { .scores { grid-template-columns: repeat(2, 1fr); } }
+.score .k { font-size: 11px; color: var(--muted); letter-spacing: .03em; }
+.score .d { font-size: 13px; letter-spacing: 2px; color: var(--accent); }
+.score .d .off { color: var(--line); }
+.score .n { font-size: 11px; color: var(--sub); margin-left: 4px; font-variant-numeric: tabular-nums; }
+.pick dl { margin: 10px 0 0; }
+.pick dt { font-weight: 700; font-size: 13px; margin-top: 10px; color: var(--sub); }
+.pick dd { margin: 2px 0 0 0; }
+.srcs { font-size: 13px; }
+.srcs h3 { font-size: 14px; margin: 22px 0 6px; }
+.srcs ul { margin: 4px 0; }
+.srcs li { margin: 2px 0; overflow-wrap: anywhere; }
+footer.end { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
+@media print { body { background: #fff; } .wrap { padding: 0; } }
+</style>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">Deep Research Report</p>
+  <h1>iPhoneアプリ トレンド &amp; マネタイズ調査 2026</h1>
+  <p class="lede">2026年8月時点の最新データ（Sensor Tower / RevenueCat / Appfigures / a16z ほか）をもとに、iOSアプリ市場のトレンドを分析し、小規模チーム・個人開発でもマネタイズ可能な狙い目を具体的にピックアップした。</p>
+  <p class="meta">作成: 2026-08-08 ｜ 調査手法: 並行Webリサーチ4系統（市場トレンド / AIアプリ / マネタイズ / ニッチ事例）を統合 ｜ 注: 一部の収益額は分析会社の推定値（est.）</p>
+  <ul class="toc">
+    <li><a href="#summary">結論サマリー</a></li>
+    <li><a href="#market">1. 市場トレンド</a></li>
+    <li><a href="#ai">2. AIアプリの現在地</a></li>
+    <li><a href="#monetize">3. マネタイズの定石</a></li>
+    <li><a href="#picks">4. 狙い目ピックアップ</a></li>
+    <li><a href="#cases">5. 収益事例集</a></li>
+    <li><a href="#action">6. アクションプラン</a></li>
+    <li><a href="#sources">出典</a></li>
+  </ul>
+</header>
+
+<section id="summary">
+  <div class="tiles">
+    <div class="tile">
+      <div class="v">史上初</div>
+      <div class="l">非ゲーム課金がゲームを逆転（2025年・非ゲーム+21% vs ゲーム+1.3%）</div>
+      <div class="s">Sensor Tower</div>
+    </div>
+    <div class="tile">
+      <div class="v">+254%</div>
+      <div class="l">AIアプリの売上成長率（YoY）。DL数も+148%で市場を牽引</div>
+      <div class="s">Sensor Tower</div>
+    </div>
+    <div class="tile">
+      <div class="v">+278%</div>
+      <div class="l">ショートドラマのDL成長率。全カテゴリ中で最速</div>
+      <div class="s">Sensor Tower</div>
+    </div>
+    <div class="tile">
+      <div class="v">4.6%</div>
+      <div class="l">新規サブスクアプリのうち2年以内に月$10Kに到達する割合</div>
+      <div class="s">RevenueCat（11.5万アプリ）</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p><strong>結論（3行）:</strong></p>
+    <p>① 伸びているのは「<strong>AI（売上+254%）</strong>」「<strong>ショートドラマ（DL+278%）</strong>」「<strong>ヘルス&amp;フィットネス（ユーザー単価最強）</strong>」。汎用AIチャットは寡占済みで参入不可、<strong>特定バーティカル×AI</strong>が個人・小規模の勝ち筋。</p>
+    <p>② マネタイズの定石は「<strong>マルチページのオンボーディング → ペイウォール（週額+年額の2択）→ 短期トライアル</strong>」。ハードペイウォールはフリーミアムの約5倍の課金転換。AI機能はサブスク+クレジット（消耗型）併用が標準に。</p>
+    <p>③ ただし市場は上位集中が加速（上位10%が+306%成長、中央値は+5.3%、中央値アプリの月商は<strong>$72</strong>）。「独自データ・特定オーディエンス・ワークフロー」いずれかの防御性がないアイデアは避ける。</p>
+  </div>
+</section>
+
+<section id="market">
+  <h2><span class="no">SECTION 01 — MARKET</span>2026年のiOSアプリ市場トレンド</h2>
+
+  <h3>市場全体：非ゲームの時代へ</h3>
+  <ul>
+    <li>2025年のIAP（アプリ内課金）総額は<strong>$167B（+10.6%）</strong>。うち<strong>非ゲームが史上初めてゲームを逆転</strong>（非ゲーム+21% / ゲーム+1.3%）。年間DL数は1,490億、総利用時間は5.3兆時間。</li>
+    <li>一方で供給も爆発：新規アプリのローンチ数は<strong>前年比+60%超</strong>（iOSは2026年Q1に+80%）。AIコーディングツールで「作る」ハードルが崩壊し、<strong>競争は配信・ニッチ選定に移った</strong>。</li>
+    <li>収益は上位集中が加速：<strong>上位10%のアプリが+306%成長、中央値は+5.3%</strong>。2020年以前ローンチのアプリがサブスク収益の69%を保持。</li>
+  </ul>
+
+  <figure class="chart">
+    <figcaption>カテゴリ別 売上成長率（2025年, YoY）</figcaption>
+    <div class="sub">単位: % ｜ AIの+254%が突出し、他カテゴリを1桁〜2桁台に引き離す</div>
+    <div class="bars">
+      <div class="bar-row"><span class="lab">AIアプリ</span><span class="bar-track"><span class="bar em" style="--w:100" title="AIアプリ +254%"></span><span class="val">+254%</span></span></div>
+      <div class="bar-row"><span class="lab">言語学習</span><span class="bar-track"><span class="bar" style="--w:7.4" title="言語学習 +18.8%"></span><span class="val">+18.8%</span></span></div>
+      <div class="bar-row"><span class="lab">ヘルス&amp;フィットネス</span><span class="bar-track"><span class="bar" style="--w:5.1" title="ヘルス&フィットネス +13%"></span><span class="val">+13%</span></span></div>
+      <div class="bar-row"><span class="lab">市場全体</span><span class="bar-track"><span class="bar" style="--w:4.2" title="市場全体 +10.6%"></span><span class="val">+10.6%</span></span></div>
+      <div class="bar-row"><span class="lab">ファイナンス</span><span class="bar-track"><span class="bar" style="--w:4.0" title="ファイナンス +10.2%"></span><span class="val">+10.2%</span></span></div>
+      <div class="bar-row"><span class="lab">ゲーム</span><span class="bar-track"><span class="bar" style="--w:0.5" title="ゲーム +1.3%"></span><span class="val">+1.3%</span></span></div>
+    </div>
+    <div class="note">出典: Sensor Tower State of Mobile 2026 ほか。ショートドラマは売上でもトップ3入り（DL成長は+278%で全カテゴリ最速）。デーティングは初の減収（-$6.07Bへ縮小、Tinder -5.2% / Bumble -9.5%、一方でHinge +25%・ニッチ系は成長）。</div>
+  </figure>
+
+  <h3>注目カテゴリ3つ</h3>
+  <ul>
+    <li><strong>AI</strong>: 2025年のAIアプリ売上は約$18.5B（うち43%がChatGPT）。2026年上半期だけでDL約23億・課金$4.2B超。成長フェーズから「収益化フェーズ」に移行。</li>
+    <li><strong>ショートドラマ（縦型1〜2分連ドラ）</strong>: ReelShortは2026年に<strong>年商約$1.05B</strong>ペースで初黒字化。米国のDL単価は約$4.70と世界平均($2.00)の2倍超。日本でも急伸中（主要ユーザーは25〜44歳女性）。</li>
+    <li><strong>ヘルス&amp;フィットネス</strong>: IAP $4.5B(+13%)。<strong>インストール単価が全カテゴリ最強</strong>（60日で$0.66 / 全体中央値$0.34 / ゲーム$0.14）。AI栄養・AIコーチ系が上位の伸びを占める。</li>
+  </ul>
+
+  <figure class="chart">
+    <figcaption>インストール1件あたり収益（D60, RevenueCat 2026）</figcaption>
+    <div class="sub">単位: USD ｜ ヘルス&amp;フィットネスはゲームの約4.7倍</div>
+    <div class="bars">
+      <div class="bar-row"><span class="lab">ヘルス&amp;フィットネス</span><span class="bar-track"><span class="bar em" style="--w:100" title="ヘルス&フィットネス $0.66"></span><span class="val">$0.66</span></span></div>
+      <div class="bar-row"><span class="lab">全カテゴリ中央値</span><span class="bar-track"><span class="bar" style="--w:52" title="全カテゴリ中央値 $0.34"></span><span class="val">$0.34</span></span></div>
+      <div class="bar-row"><span class="lab">ゲーム</span><span class="bar-track"><span class="bar" style="--w:21" title="ゲーム $0.14"></span><span class="val">$0.14</span></span></div>
+    </div>
+  </figure>
+
+  <h3>プラットフォームの地殻変動（開発者に直結）</h3>
+  <ul>
+    <li><strong>端末内AIが無料開放</strong>: iOS 26の<strong>Foundation Modelsフレームワーク</strong>で、Apple製の約30億パラメータLLMを<strong>推論コスト0・オフライン・プライバシー保護</strong>でどのアプリからも呼べる（iPhone 15 Pro以降）。WWDC 2026ではサードパーティLLM（Claude / Gemini等）への接続も同一APIに統合。初回DL 200万件未満の開発者には<strong>Private Cloud Computeも無料</strong>——小規模開発者への実質的な補助金。</li>
+    <li><strong>米国は外部課金リンクが実質手数料0%</strong>: Epic訴訟の結果、現在（2026年8月）米国では外部リンク経由の課金にAppleは手数料を徴収できない状態（料率は裁判所が今後設定、Appleは最高裁へ上訴中）。<strong>「今だけの窓」の可能性が高い</strong>。</li>
+    <li><strong>EUはDMA体制</strong>: €0.50/DLのCTFが廃止され、デジタル売上の5%（Core Technology Commission）+ ストアサービス料に移行。代替ストア・外部決済が合法化。</li>
+    <li><strong>Small Business Program</strong>: 年商$100万未満なら手数料15%（通常30%）。個人開発者は基本これ。</li>
+  </ul>
+
+  <h3>日本市場</h3>
+  <ul>
+    <li>世界3位の市場・ユーザー1人あたり課金額は世界最高水準。ただし国内パブリッシャーのリリースの73%がゲームで、<strong>非ゲーム領域は相対的に空いている</strong>。</li>
+    <li>日本でも2025年に非ゲームIAPがゲームを逆転。<strong>ファイナンス系がインストール+50%</strong>で急伸、ショートドラマ・AIも高成長。</li>
+    <li>ゲームはモンスト（年商約$1.5B est.）、ウマ娘、FGOなどアニメ×ガチャが依然巨大だが、新規参入枠ではない。</li>
+  </ul>
+</section>
+
+<section id="ai">
+  <h2><span class="no">SECTION 02 — AI</span>AIアプリの現在地：どこが空いているか</h2>
+
+  <h3>寡占が確定した領域（参入NG）</h3>
+  <ul>
+    <li><strong>汎用AIチャット</strong>: ChatGPT / DeepSeek / Geminiの3つでカテゴリ利用時間の<strong>約90%</strong>（2026年Q1）。ChatGPT単体の2026年4月消費額$301Mは、Gemini+Claude+Grok+Copilot+Perplexityの合計($138M)の2倍超。月10億人が使う相手に個人が挑む領域ではない。</li>
+    <li><strong>コモディティ化済み</strong>: AIライティング、議事録・文字起こし要約（Otter/Fireflies/Read AIが同質化）、カスタマーサポートbot、ロゴ生成、履歴書。OSやNotion/Google Docsが標準搭載し、単機能の$29/月は崩壊中。</li>
+  </ul>
+
+  <h3>まだ勝者が決まっていない領域（参入余地）</h3>
+  <ul>
+    <li><strong>AIコンパニオン</strong>: 売上ランレート$120M超(+64%)、337アプリに分散し支配的勝者なし。意外にも<strong>健全系(PG)がNSFW系の約2倍の$164.8M</strong>を稼ぐ。ただし児童保護の規制リスクが顕在化（Character.AIが提訴される等）。</li>
+    <li><strong>AIエージェント</strong>: Manusが年換算$450M、Gensparkが約12ヶ月で$250M ARR。最も新しい成長枠で、モバイルの決定版は不在。</li>
+    <li><strong>画像・動画生成</strong>: 高成長だが分散状態。Kling AIが年換算$240M。一方でOpenAIのSoraは1日$15M燃やして2026年3月にアプリ終了——<strong>「バズっても定着しないAI」の教訓</strong>。</li>
+    <li><strong>バーティカルAI</strong>: 特定業種・特定用途に絞ったAI（例: Cal AI=食事写真→カロリー、Speak=英会話特化で$100M ARR）。個人〜小規模の主戦場はここ。</li>
+  </ul>
+
+  <div class="callout">
+    <p><strong>AIアプリ最大の落とし穴 = 解約</strong>: AIアプリは非AIより<strong>課金者単価が+41%高い</strong>が、<strong>解約が約36%速い</strong>（年間継続率21.1% vs 30.7%）。「ラッパー（薄いAPI包装）」は初課金までは取れるが続かない。</p>
+    <p><strong>防御性の源泉は4つ</strong>: ①独自データ（Cal AIの食品写真データ、あすけんの900億件の食事記録）②ワークフロー統合・スイッチングコスト ③ユーザー履歴・記憶の蓄積 ④規制対応（医療・コンプラ認証）。<em>モデルの賢さは moat にならない。</em></p>
+  </div>
+</section>
+
+<section id="monetize">
+  <h2><span class="no">SECTION 03 — MONETIZE</span>マネタイズの定石（2026年版ベンチマーク）</h2>
+
+  <h3>何で稼ぐか：モデル別の使い分け</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>アプリタイプ</th><th>最適モデル</th><th>根拠</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>AI系（生成・判定）</td><td><strong>サブスク + クレジット（消耗型）</strong></td><td>推論コストと収益を連動させ逆ザヤ防止。RevenueCatも2026年にVirtual Currency機能を追加、業界標準化</td></tr>
+        <tr><td>ヘルス&amp;フィットネス</td><td>年額サブ（ソフトPW+トライアル）</td><td>収益の68%が年額。年額プランの更新率は83.4%と最強</td></tr>
+        <tr><td>ユーティリティ</td><td><strong>週額サブ（ハードPW）</strong></td><td>カテゴリ収益の73.6%が週額。即価値が分かる系はハードPWが向く</td></tr>
+        <tr><td>生産性</td><td>月額サブ</td><td>収益の77%が月額</td></tr>
+        <tr><td>写真・動画</td><td>サブスク + 消耗型/買い切り併用</td><td>併用率が全カテゴリ最高(33%)。月商中央値も$124と最高</td></tr>
+        <tr><td>B2B・業務ツール</td><td>月額$39〜99</td><td>消費者向けよりARPU数倍・低チャーン</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>効く数字だけ抜粋</h3>
+  <ul>
+    <li><strong>ペイウォール</strong>: ハードペイウォールのDL→課金転換は<strong>10.7%</strong>、フリーミアムは2.1%（D35, 約5倍差）。D60のインストール単価では$3.09 vs $0.38と<strong>8倍差</strong>。1年後の継続率はほぼ同じ（27% vs 28%）なので、体験させないと価値が伝わらないアプリ以外はハード寄りが正解。</li>
+    <li><strong>オンボーディング</strong>: <strong>複数ページのオンボーディング→ペイウォールは単一ページ比+37%</strong>の転換（12.41% vs 9.07%）。ペイウォール前の「期待を積む画面」が本体。</li>
+    <li><strong>初動が全て</strong>: トライアル開始の82%・課金の44.5%が<strong>Day 0</strong>に発生。勝負は最初の72時間。</li>
+    <li><strong>価格</strong>: 中央値は週$5.99〜7.48 / 月$10〜12.99 / 年$34.80〜38.42。<strong>週額プランがサブスク収益の55.5%</strong>を占める時代（2023年は43.3%）。年額を約60%オフで併記すると1ユーザーあたり収益+80%の実験例。</li>
+    <li><strong>トライアル</strong>: カード登録必須(opt-out)型の転換は中央値約44%、登録不要型は約14%。短期トライアル（4日以内）採用が46.5%に増加。</li>
+    <li><strong>実装スタック</strong>: RevenueCat（課金基盤・無料枠あり→約1%課金）+ Superwall / Adapty（ペイウォールA/Bテスト）+ AppsFlyer（計測）が2026年の個人開発標準装備。</li>
+  </ul>
+
+  <div class="callout money-c">
+    <p><strong>現実確認</strong>: サブスクアプリの中央値はローンチ1年後で<strong>月商$72</strong>。上位25%で$429、上位10%で$2,574。8割は月$1,000に届かない。——だから「何を作るか（ニッチ選定）」と「配信（TikTok等）」が、コードより先に勝敗を決める。逆に、個人で月商100万円超の事例は日本にも複数ある（§5）。</p>
+  </div>
+</section>
+
+<section id="picks">
+  <h2><span class="no">SECTION 04 — PICKS</span>狙い目ピックアップ：マネタイズ可能な5領域 + 次点</h2>
+  <p>調査結果から「①実際に稼いでいる先行事例がある ②小規模チームで実行可能 ③防御性を作れる」の3条件で絞り込んだ。スコアは本調査の根拠に基づく5段階評価。</p>
+
+  <article class="pick">
+    <div class="pick-head"><span class="rank">PICK 01</span><h3>📷 「写真→即数値」AI判定アプリ（未開拓バーティカル狙い）</h3></div>
+    <div class="chips">
+      <span class="chip money-chip">週額トライアル→年額 + スキャン回数パック</span>
+      <span class="chip">難易度: 中〜高（精度が命）</span>
+      <span class="chip">先行事例収益: Cal AI 年商$30M→買収</span>
+    </div>
+    <p>「カメラを向けると、信頼できる数値・診断が返る」フォーマット。Cal AI（食事写真→カロリー）は10代の創業者が2年で年商$30Mに載せ、MyFitnessPalに買収された。Umax（顔採点）約$5M ARR、PictureThis（植物判定）月商約$5M(est.)と、同フォーマットの再現例が続く。</p>
+    <dl>
+      <dt>狙うバーティカル候補（食事・顔・植物は既に埋まっている）</dt>
+      <dd>ペットの健康状態チェック / 中古品・スニーカー・トレカのリセール査定 / 釣った魚の判定&amp;記録 / 車の傷→修理費概算 / 筋トレフォーム判定。<strong>肌・歯など医療に近い領域は規制リスクがあるので最初は避ける</strong>。</dd>
+      <dt>防御性の作り方</dt>
+      <dd>ユーザーの撮影データ+修正フィードバックを蓄積し、判定精度自体を moat にする（Cal AIが買収された理由はGPTではなく自前のデータパイプライン）。</dd>
+    </dl>
+    <div class="scores">
+      <div class="score"><div class="k">市場性</div><div class="d">●●●●●<span class="n">5/5</span></div></div>
+      <div class="score"><div class="k">競合の少なさ</div><div class="d">●●●<span class="off">●●</span><span class="n">3/5</span></div></div>
+      <div class="score"><div class="k">個人開発適性</div><div class="d">●●●●<span class="off">●</span><span class="n">4/5</span></div></div>
+      <div class="score"><div class="k">防御性</div><div class="d">●●●●<span class="off">●</span><span class="n">4/5</span></div></div>
+    </div>
+  </article>
+
+  <article class="pick">
+    <div class="pick-head"><span class="rank">PICK 02</span><h3>🌱 「やさしい」習慣化×ゲーミフィケーション（オーディエンス特化）</h3></div>
+    <div class="chips">
+      <span class="chip money-chip">フリーミアム→年額サブ + 着せ替えIAP</span>
+      <span class="chip">難易度: 低〜中（差別化は世界観と配信）</span>
+      <span class="chip">先行事例収益: Finch 年商約$30M（自己資金のみ）</span>
+    </div>
+    <p>タスク管理を「ペットを育てる」「庭が育つ」等の罪悪感ゼロの世界観で包むフォーマット。Finchは広告費ほぼゼロ・TikTokオーガニックで年商約$30M。個人開発のHabitKit（ピクセル型習慣トラッカー）も月$28Kを継続。ヘルス&amp;フィットネス系はユーザー単価が全カテゴリ最強で、年額サブと相性が良い。</p>
+    <dl>
+      <dt>勝ち筋</dt>
+      <dd>汎用の習慣アプリはもう作らない。<strong>ADHD / 産後 / 受験生 / 禁酒・禁煙 / 介護者</strong>など「名前を呼べるオーディエンス」1つに絞り、その文脈の言葉とTikTok/Reelsで届ける。Apple 2025年のiPhone App of the Yearが神経多様性向けプランナー「Tiimo」だったのは追い風。</dd>
+      <dt>リスク</dt>
+      <dd>機能での差別化が薄いため、SNS配信を回せないと死ぬ。クリエイティブ量産体制（Finchは月400〜700本）が実質の参入障壁。</dd>
+    </dl>
+    <div class="scores">
+      <div class="score"><div class="k">市場性</div><div class="d">●●●●<span class="off">●</span><span class="n">4/5</span></div></div>
+      <div class="score"><div class="k">競合の少なさ</div><div class="d">●●<span class="off">●●●</span><span class="n">2/5</span></div></div>
+      <div class="score"><div class="k">個人開発適性</div><div class="d">●●●●●<span class="n">5/5</span></div></div>
+      <div class="score"><div class="k">防御性</div><div class="d">●●●<span class="off">●●</span><span class="n">3/5</span></div></div>
+    </div>
+  </article>
+
+  <article class="pick">
+    <div class="pick-head"><span class="rank">PICK 03</span><h3>📵 スクリーンタイム・集中系ユーティリティ</h3></div>
+    <div class="chips">
+      <span class="chip money-chip">週額 or 年額サブ（ハードペイウォール）</span>
+      <span class="chip">難易度: 中（Screen Time API）</span>
+      <span class="chip">先行事例収益: Opal $10M ARR（11人）</span>
+    </div>
+    <p>SNS依存・スマホ時間への問題意識は世界的に拡大中（学校のスマホ規制、Digital Wellbeing法制化の流れ）。OpalはScreen Time APIを使ったアプリブロッカーで11人・$10M ARR・約100万DAU。ユーティリティは週額課金が最も効くカテゴリ（収益の73.6%）で、ハードペイウォールとの相性も良い。</p>
+    <dl>
+      <dt>差別化の角度</dt>
+      <dd>受験生向け（勉強時間×ご褒美設計）/ 親子でルールを共有するファミリー版 / 「ブロック」ではなくAIコーチが介入する会話型 / フォーカスセッションの対戦・共同作業化。</dd>
+    </dl>
+    <div class="scores">
+      <div class="score"><div class="k">市場性</div><div class="d">●●●●<span class="off">●</span><span class="n">4/5</span></div></div>
+      <div class="score"><div class="k">競合の少なさ</div><div class="d">●●●<span class="off">●●</span><span class="n">3/5</span></div></div>
+      <div class="score"><div class="k">個人開発適性</div><div class="d">●●●●<span class="off">●</span><span class="n">4/5</span></div></div>
+      <div class="score"><div class="k">防御性</div><div class="d">●●●<span class="off">●●</span><span class="n">3/5</span></div></div>
+    </div>
+  </article>
+
+  <article class="pick">
+    <div class="pick-head"><span class="rank">PICK 04</span><h3>🔧 個人事業者・職人向け 縦型マイクロSaaS（1業種特化）</h3></div>
+    <div class="chips">
+      <span class="chip money-chip">月額B2B $39〜99（¥5,000〜15,000）</span>
+      <span class="chip">難易度: 中（営業チャネルが必要）</span>
+      <span class="chip">根拠: 職人の89%がデジタルツール不足</span>
+    </div>
+    <p>配管工・清掃業・造園・美容師・整体師・家庭教師・ペットシッターなど、紙とLINEで回している1人親方業種に「予約+写真からAI見積+請求書+顧客リマインド」を1アプリで提供する。消費者向けの数倍のARPUで、チャーンが極端に低い。<strong>200ユーザー×$49で月商約$10K</strong>に届く計算で、バイラル性がない代わりに堅い。</p>
+    <dl>
+      <dt>勝ち筋</dt>
+      <dd>業種は必ず1つに絞る（汎用CRMは大手の領域）。見積書生成・作業メモの音声文字起こしなどAIで「事務作業が消える」体験を作る。配信はTikTokではなく業種コミュニティ・組合・問屋。</dd>
+      <dt>日本市場との相性</dt>
+      <dd>日本の一人親方・小規模事業者のDX余地は大きく、インボイス・電子帳簿対応など「やらざるを得ない」外圧が追い風。</dd>
+    </dl>
+    <div class="scores">
+      <div class="score"><div class="k">市場性</div><div class="d">●●●<span class="off">●●</span><span class="n">3/5</span></div></div>
+      <div class="score"><div class="k">競合の少なさ</div><div class="d">●●●●●<span class="n">5/5</span></div></div>
+      <div class="score"><div class="k">個人開発適性</div><div class="d">●●●<span class="off">●●</span><span class="n">3/5</span></div></div>
+      <div class="score"><div class="k">防御性</div><div class="d">●●●●●<span class="n">5/5</span></div></div>
+    </div>
+  </article>
+
+  <article class="pick">
+    <div class="pick-head"><span class="rank">PICK 05</span><h3>🇯🇵 日本特化・ペルソナ型ヘルスケア／ウェルネス（音声・写真で記録）</h3></div>
+    <div class="chips">
+      <span class="chip money-chip">低価格月額 ¥480〜980 + 企業タイアップ</span>
+      <span class="chip">難易度: 中（日本語データ×キャラ設計）</span>
+      <span class="chip">先行事例: あすけん1,300万会員 / 個人開発IsTalk 月商¥250万</span>
+    </div>
+    <p>日本は1人あたり課金額が世界最高水準なのに、海外ヒット作の日本ローカライズは雑になりがち——ここが構造的な空白。あすけんはAI栄養士キャラ「未来さん」と音声入力「話して記録」で日本のダイエット市場を制圧（1,300万会員、DL・売上・アクティブ全て国内1位）。<strong>Cal AI型の写真カロリー計算は和食対応が甘く、日本ではまだ決定版が不在</strong>。</p>
+    <dl>
+      <dt>狙い目</dt>
+      <dd>和食・コンビニ商品に強い写真栄養記録 / シニアの血圧・服薬管理×音声入力（家族共有つき）/ 家計簿×励ましペルソナ。キャラクター＋日本語音声UX＋日本食データという「外資が越えにくい moat」を三層で積む。</dd>
+      <dt>収益設計</dt>
+      <dd>日本は低価格・継続型が効く（¥300〜600/月帯）。食品・保険会社タイアップ収益も乗せられる（あすけんの実証済みモデル）。</dd>
+    </dl>
+    <div class="scores">
+      <div class="score"><div class="k">市場性</div><div class="d">●●●●<span class="off">●</span><span class="n">4/5</span></div></div>
+      <div class="score"><div class="k">競合の少なさ</div><div class="d">●●●●<span class="off">●</span><span class="n">4/5</span></div></div>
+      <div class="score"><div class="k">個人開発適性</div><div class="d">●●●●<span class="off">●</span><span class="n">4/5</span></div></div>
+      <div class="score"><div class="k">防御性</div><div class="d">●●●●<span class="off">●</span><span class="n">4/5</span></div></div>
+    </div>
+  </article>
+
+  <h3>次点（条件が合えば有望）</h3>
+  <ul>
+    <li><strong>端末内AI（Foundation Models）特化ユーティリティ</strong> — オフライン議事録・日記・写真整理など。「推論コスト0円・データが端末から出ない」はAI原価高騰時代の逆張りで、利益率と審査面の強み。iPhone 15 Pro以降限定になる点だけ注意。</li>
+    <li><strong>ニッチスポーツのAIコーチング</strong> — ランニングのRunnaがStravaに買収済み。同じ型がサイクリング・水泳・トレラン・クライミング・HYROXで空席。年額$100前後が通る領域。</li>
+    <li><strong>信仰・マインドフルネス特化</strong> — Hallow（カトリック）は$50M調達しApp Store総合1位到達、Bible Chatは月商約$300K(est.)。非キリスト教圏（仏教・神道など）は品質の高いアプリがほぼ無い空白。コミュニティと正統性が moat。</li>
+    <li><strong>健全系AIコンパニオン</strong> — PG系がNSFW系の2倍稼ぐ事実は意外な狙い目。ただし未成年保護の規制強化が進行中で、年齢確認・安全設計への投資が必須条件。</li>
+    <li><strong>ショートドラマ周辺ツール</strong> — コンテンツ制作自体は資本勝負だが、縦型動画の編集・翻訳字幕・脚本支援などの「ツルハシ」は小規模でも狙える。</li>
+  </ul>
+</section>
+
+<section id="cases">
+  <h2><span class="no">SECTION 05 — CASES</span>収益事例集（2024〜2026）</h2>
+  <p>「どの規模のチームが・何で・いくら稼いだか」の実例。est.は分析会社等の推定値。</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>アプリ</th><th>内容</th><th>体制</th><th class="num">報告収益</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Cal AI</strong></td><td>食事写真→カロリー計算</td><td>10代創業・17人</td><td class="num">2025年 年商$30M → MyFitnessPalが買収</td></tr>
+        <tr><td><strong>Finch</strong></td><td>自己ケア×ペット育成</td><td>2人創業・自己資金</td><td class="num">年商約$30M（est.）</td></tr>
+        <tr><td><strong>Opal</strong></td><td>スクリーンタイム管理</td><td>11人</td><td class="num">$10M ARR</td></tr>
+        <tr><td><strong>Umax</strong></td><td>AI顔採点</td><td>ほぼ個人</td><td class="num">約$5M ARR</td></tr>
+        <tr><td><strong>PhotoAI</strong></td><td>AI写真生成</td><td>個人（Pieter Levels）</td><td class="num">月商$132〜150K・利益率87%</td></tr>
+        <tr><td><strong>HabitKit</strong></td><td>習慣トラッカー</td><td>個人（ドイツ）</td><td class="num">月$28K・ポートフォリオ年$602K</td></tr>
+        <tr><td><strong>IsTalk</strong></td><td>AIユーティリティ（日本）</td><td>個人（けい氏）</td><td class="num">月商¥250万・60万DL</td></tr>
+        <tr><td><strong>Speak</strong></td><td>AI英会話</td><td>スタートアップ</td><td class="num">$100M ARR</td></tr>
+        <tr><td><strong>あすけん</strong></td><td>AI栄養士ダイエット</td><td>日本企業</td><td class="num">1,300万会員・国内3冠（DL/売上/MAU）</td></tr>
+        <tr><td><strong>ReelShort</strong></td><td>ショートドラマ</td><td>中国系</td><td class="num">2026年 年商約$1.05Bペース・初黒字</td></tr>
+        <tr><td><strong>Hallow</strong></td><td>カトリック祈祷・瞑想</td><td>スタートアップ</td><td class="num">$50M調達・累計2,200万DL・総合1位到達</td></tr>
+        <tr><td><strong>ポートフォリオ型</strong></td><td>小粒アプリ28本量産</td><td>個人</td><td class="num">8ヶ月で$100→月$25K超</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="action">
+  <h2><span class="no">SECTION 06 — ACTION</span>アクションプラン（着手する場合）</h2>
+  <ol>
+    <li><strong>領域を1つ、オーディエンスを1つに絞る</strong> — §4のPICKから選ぶ。判断基準は「先行事例が稼いでいる」×「自分が届けられる配信チャネルがある」×「データ/文脈の moat を積める」。</li>
+    <li><strong>作る前に需要検証</strong> — コンセプト動画をTikTok/Reels/Shortsに投げ、LP登録数で反応を測る（Cal AIも動画→需要確認が起点）。B2B系なら業種コミュニティで10人にヒアリング。</li>
+    <li><strong>MVPは4〜8週で出す</strong> — SwiftUI + RevenueCat（+ Superwall/Adapty）。週額+年額（約60%オフ表示）の2択、マルチページのオンボーディング→ペイウォール、短期トライアル。AI機能は端末内AI優先・クラウド分はクレジット制に。</li>
+    <li><strong>Day 0〜3に全リソース</strong> — 課金の44.5%はDay 0に起きる。初回起動から「アハ体験→ペイウォール」までを最短化し、トライアルリマインダーを設定。</li>
+    <li><strong>価格はローカライズ</strong> — 目安: 米国 週$5.99 / 年$39.99、日本 ¥480〜980/月。米国売上が伸びたら外部課金リンク（現在手数料0%）も検討。</li>
+    <li><strong>計測と量産</strong> — blended ARPU（広告+課金合算）で見る。効いたSNSクリエイティブを月数百本規模に量産（Finch式）。当たらなければ次のニッチへ——小さく多く張るポートフォリオ戦略は個人開発の正攻法。</li>
+  </ol>
+
+  <h3>リスクと注意</h3>
+  <ul>
+    <li>中央値の現実（月商$72）: 1本目で当てる前提を置かない。2年で月$10K到達は4.6%。</li>
+    <li>AIの解約速度（+36%）: 年額前払い・クレジット前売りで早期回収する設計に。</li>
+    <li>規制: 医療まがいの診断表現、未成年×コンパニオン、写真データの扱い（プライバシー表示）は審査・訴訟リスク。</li>
+    <li>本レポートの収益額の一部はSensor Tower / Apptopia等の推定値。事業判断の際は一次情報の確認を推奨。</li>
+  </ul>
+</section>
+
+<section id="sources" class="srcs">
+  <h2><span class="no">APPENDIX</span>主要出典</h2>
+  <h3>市場データ</h3>
+  <ul>
+    <li>Sensor Tower — State of Mobile 2026: <a href="https://sensortower.com/blog/state-of-mobile-2026">sensortower.com/blog/state-of-mobile-2026</a></li>
+    <li>Sensor Tower — 非ゲームがゲームを逆転（プレスリリース）: <a href="https://sensortower.com/press/press-release-boosted-by-gen-ai-services-consumers-spent-more-money-in-apps-than-games-for-first-time">sensortower.com/press</a></li>
+    <li>Sensor Tower — State of Short Drama Apps 2026: <a href="https://sensortower.com/blog/state-of-short-drama-apps-2026-report">sensortower.com/blog/state-of-short-drama-apps-2026-report</a></li>
+    <li>Sensor Tower — Health &amp; Fitness × AI: <a href="https://sensortower.com/blog/health-and-fitness-apps-ai">sensortower.com/blog/health-and-fitness-apps-ai</a></li>
+    <li>Sensor Tower — State of AI 2026（PR Newswire経由）: <a href="https://www.prnewswire.com/news-releases/sensor-tower-state-of-ai-2026-report-global-time-spent-on-generative-ai-apps-projected-to-more-than-double-year-over-year-302800844.html">prnewswire.com</a></li>
+    <li>Apple Newsroom — App Storeエコシステム2025: <a href="https://www.apple.com/newsroom/2026/06/app-store-ecosystem-reaches-1-point-4-trillion-usd-as-developers-thrive-globally/">apple.com/newsroom</a></li>
+  </ul>
+  <h3>マネタイズ・ベンチマーク</h3>
+  <ul>
+    <li>RevenueCat — State of Subscription Apps 2026: <a href="https://www.revenuecat.com/state-of-subscription-apps">revenuecat.com/state-of-subscription-apps</a></li>
+    <li>RevenueCat — 2026 trends &amp; benchmarks: <a href="https://www.revenuecat.com/blog/growth/subscription-app-trends-benchmarks-2026/">revenuecat.com/blog</a></li>
+    <li>RevenueCat — AIアプリのハイブリッド課金: <a href="https://www.revenuecat.com/blog/growth/ai-hybrid-monetization/">revenuecat.com/blog（AI hybrid）</a></li>
+    <li>Adapty — State of In-App Subscriptions 2026: <a href="https://adapty.io/state-of-in-app-subscriptions/">adapty.io</a></li>
+    <li>Superwall — マルチページオンボーディング+37%: <a href="https://superwall.com/blog/new-postmulti-page-onboarding-paywalls-convert-37-better-than-single-page-heres-why">superwall.com/blog</a></li>
+    <li>TechCrunch — AIアプリの解約が速い（RevenueCat調査）: <a href="https://techcrunch.com/2026/03/10/ai-powered-apps-struggle-with-long-term-retention-new-report-shows">techcrunch.com</a></li>
+    <li>AppsFlyer — App Marketing &amp; Monetization Report 2026: <a href="https://www.appsflyer.com/resources/reports/app-marketing-monetization-report/">appsflyer.com</a></li>
+  </ul>
+  <h3>AI・個別アプリ</h3>
+  <ul>
+    <li>a16z — Top 100 Gen AI Consumer Apps（2026年3月版）: <a href="https://www.a16z.news/p/top-100-gen-ai-consumer-apps-march">a16z.news</a></li>
+    <li>Appfigures — ChatGPTが競合合計の2倍を稼ぐ: <a href="https://appfigures.com/resources/insights/chatgpt-ai-chatbot-revenue-rivals">appfigures.com</a></li>
+    <li>TechCrunch — MyFitnessPalによるCal AI買収: <a href="https://techcrunch.com/2026/03/02/myfitnesspal-has-acquired-cal-ai-the-viral-calorie-app-built-by-teens/">techcrunch.com</a></li>
+    <li>CNBC — Cal AI創業ストーリー: <a href="https://www.cnbc.com/2025/09/06/cal-ai-how-a-teenage-ceo-built-a-fast-growing-calorie-tracking-app.html">cnbc.com</a></li>
+    <li>Speedinvest — Opal $10M ARRの軌跡: <a href="https://www.speedinvest.com/knowledge/scaling-smart-how-opal-built-a-10m-arr-business-in-just-2-years">speedinvest.com</a></li>
+    <li>Sparrowapps — Finch 年商$30M分析: <a href="https://blog.sparrowapps.io/p/finch-how-a-self-care-app-hit-30m-arr-without-vc-money">blog.sparrowapps.io</a></li>
+    <li>Forbes — Speak（AI英会話 $100M ARR）: <a href="https://www.forbes.com/sites/rashishrivastava/2025/11/12/this-startup-is-racing-duolingo-to-replace-human-language-tutors-with-ai/">forbes.com</a></li>
+    <li>TechBuzz — AIコンパニオン市場 $120Mランレート: <a href="https://www.techbuzz.ai/articles/breaking-ai-companion-apps-hit-120m-revenue-run-rate">techbuzz.ai</a></li>
+    <li>TechTimes — ReelShort年商$1B・初黒字: <a href="https://www.techtimes.com/articles/323399/20260806/reelshort-hits-1-billion-microdrama-revenue-first-profit-driven-app-store-bypass.htm">techtimes.com</a></li>
+  </ul>
+  <h3>プラットフォーム・政策</h3>
+  <ul>
+    <li>Apple Newsroom — Foundation Modelsフレームワーク: <a href="https://www.apple.com/newsroom/2025/09/apples-foundation-models-framework-unlocks-new-intelligent-app-experiences/">apple.com/newsroom</a></li>
+    <li>Apple Newsroom — WWDC 2026 開発者向けAIフレームワーク: <a href="https://www.apple.com/newsroom/2026/06/apple-aids-app-development-with-new-intelligence-frameworks-and-advanced-tools/">apple.com/newsroom</a></li>
+    <li>MacRumors — 外部課金リンク判決（2025年12月）: <a href="https://www.macrumors.com/2025/12/11/apple-app-store-fees-external-payment-links/">macrumors.com</a></li>
+    <li>TechCrunch — Apple最高裁上訴（2026年4月）: <a href="https://techcrunch.com/2026/04/06/apple-epic-games-lawsuit-supreme-court-appeal-app-store-commission/">techcrunch.com</a></li>
+    <li>Apple Developer — EU DMA対応（CTC）: <a href="https://developer.apple.com/support/dma-and-apps-in-the-eu/">developer.apple.com</a></li>
+  </ul>
+  <h3>日本市場</h3>
+  <ul>
+    <li>Business of Apps — Japan App Market Statistics: <a href="https://www.businessofapps.com/data/japan-app-market/">businessofapps.com</a></li>
+    <li>PPC.land — 日本市場：ファイナンス急伸: <a href="https://ppc.land/japan-mobile-app-market-shows-diversified-growth-with-finance-leading-surge/">ppc.land</a></li>
+    <li>PR TIMES — あすけん1,300万会員: <a href="https://prtimes.jp/main/html/rd/p/000000222.000058653.html">prtimes.jp</a></li>
+    <li>note — 個人開発IsTalk 月商250万円: <a href="https://note.com/keitaaaan/n/n6b4ff16d9835">note.com/keitaaaan</a></li>
+  </ul>
+</section>
+
+<footer class="end">
+  <p>本レポートは2026-08-08時点のWeb公開情報に基づく。収益額のうち est. 表記および分析会社（Sensor Tower / Apptopia / Appfigures等）由来の数値は推定であり±20〜30%の誤差があり得る。投資・事業判断の際は一次情報の確認を推奨。</p>
+</footer>
+
+</div>
+</body>
+</html>
